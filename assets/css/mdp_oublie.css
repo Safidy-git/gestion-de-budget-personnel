@@ -1,0 +1,118 @@
+
+/* ========================================
+   PAGE MOT DE PASSE OUBLIE
+======================================== */
+
+.forgot-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.forgot-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 20px;
+    background: var(--bs-body-bg, #ffffff);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.forgot-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    border-radius: 18px;
+    background: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+    font-size: 26px;
+}
+
+.forgot-card h1 {
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.forgot-description {
+    margin-bottom: 30px;
+    color: var(--bs-secondary-color, #6c757d);
+    text-align: center;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.forgot-card .form-label {
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.forgot-input .input-group-text,
+.forgot-input .form-control {
+    min-height: 50px;
+    border-color: #dee2e6;
+}
+
+.forgot-input .input-group-text {
+    background: transparent;
+    color: #6c757d;
+}
+
+.forgot-input .form-control {
+    box-shadow: none;
+}
+
+.forgot-input .form-control:focus {
+    border-color: #0d6efd;
+}
+
+.forgot-submit {
+    min-height: 50px;
+    border: none;
+    border-radius: 10px;
+    background: #0d6efd;
+    color: #ffffff;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.forgot-submit:hover {
+    background: #0b5ed7;
+    color: #ffffff;
+}
+
+.forgot-back {
+    margin-top: 26px;
+    text-align: center;
+}
+
+.forgot-back a {
+    color: var(--bs-secondary-color, #6c757d);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-back a:hover {
+    color: #0d6efd;
+}
+
+@media (max-width: 576px) {
+    .forgot-page {
+        padding: 35px 16px;
+    }
+
+    .forgot-card {
+        padding: 28px 22px;
+    }
+
+    .forgot-card h1 {
+        font-size: 23px;
+    }
+}

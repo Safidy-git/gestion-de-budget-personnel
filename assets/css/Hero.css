@@ -1,0 +1,795 @@
+/* ============================================
+   HERO – BudgetApp (glassmorphism)
+   Même thème que la navbar
+   ============================================ */
+
+.hero-section {
+    --ink: #14201b;
+    --ink-soft: #4a5a53;
+    --brand: #0f9d6b;
+    --brand-tint: rgba(15, 157, 107, 0.12);
+    --danger: #e5484d;
+    --danger-tint: rgba(229, 72, 77, 0.12);
+    --line: rgba(20, 32, 27, 0.08);
+
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 96px 0 24px;
+    background: #eaf4ef;
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ============================================
+   FOND : dégradés radiaux qui bougent
+   ============================================ */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, var(--c) 0%, transparent 68%);
+    opacity: var(--o, 0.6);
+    will-change: transform;
+    animation: drift-a var(--t, 2s) ease-in-out infinite alternate;
+}
+
+.orb-1 { --c: #0f9d6b; --o: .6;  --t: 19s; width: min(780px, 130vw); aspect-ratio: 1; top: -240px;  right: -180px; }
+.orb-2 { --c: #22c7b8; --o: .55; --t: 23s; width: min(860px, 140vw); aspect-ratio: 1; bottom: -340px; left: -240px; animation-name: drift-b; }
+.orb-3 { --c: #c5f26b; --o: .85; --t: 17s; width: min(600px, 100vw); aspect-ratio: 1; top: -200px;  left: 32%;    animation-name: drift-c; }
+.orb-4 { --c: #7dd3fc; --o: .6;  --t: 21s; width: min(660px, 110vw); aspect-ratio: 1; bottom: -240px; right: -200px; animation-name: drift-d; }
+.orb-5 { --c: #a7f3d0; --o: .8;  --t: 25s; width: min(520px, 90vw);  aspect-ratio: 1; top: 38%; left: 28%;       animation-name: drift-b; animation-direction: alternate-reverse; }
+
+@keyframes drift-a {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(-140px, 110px, 0) scale(1.18); }
+    100% { transform: translate3d(70px, -70px, 0) scale(0.94); }
+}
+
+@keyframes drift-b {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(160px, -90px, 0) scale(1.12); }
+    100% { transform: translate3d(-60px, 80px, 0) scale(1.05); }
+}
+
+@keyframes drift-c {
+    0%   { transform: translate3d(-80px, 0, 0) scale(1.05); }
+    50%  { transform: translate3d(120px, 130px, 0) scale(0.92); }
+    100% { transform: translate3d(240px, 40px, 0) scale(1.2); }
+}
+
+@keyframes drift-d {
+    0%   { transform: translate3d(0, 0, 0) scale(1.1); }
+    50%  { transform: translate3d(-180px, -80px, 0) scale(0.95); }
+    100% { transform: translate3d(-40px, -140px, 0) scale(1.15); }
+}
+
+/* ============================================
+   GLASSMORPHISM (classe réutilisable)
+   ============================================ */
+.hero-section .glass {
+    background: rgba(255, 255, 255, 0.42);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+        0 20px 50px rgba(20, 32, 27, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================
+   TEXTE
+   ============================================ */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.hero-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 4px rgba(15, 157, 107, 0.2);
+}
+
+.hero-title {
+    margin: 0 0 16px;
+    font-size: clamp(2.1rem, min(4.2vw, 6.4vh), 3.3rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+
+.hero-lead {
+    max-width: 46ch;
+    margin-bottom: 24px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-hero-primary,
+.btn-hero-ghost {
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-hero-primary {
+    border: 1px solid transparent;
+    background: var(--ink);
+    color: #fff;
+}
+
+.btn-hero-primary:hover {
+    background: var(--brand);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(15, 157, 107, 0.35);
+}
+
+.btn-hero-ghost {
+    color: var(--ink);
+}
+
+.btn-hero-ghost:hover {
+    background: var(--ink) !important;
+    border-color: var(--ink) !important;
+    color: #fff;
+}
+
+/* ---------- Preuve sociale ---------- */
+.social-proof {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+    padding: 8px 18px 8px 10px;
+    border-radius: 999px;
+}
+
+.avatars {
+    display: flex;
+}
+
+.avatars img {
+    width: 34px;
+    height: 34px;
+    margin-left: -10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatars img:first-child {
+    margin-left: 0;
+}
+
+.proof-text .stars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.78rem;
+    color: #f5b82e;
+}
+
+.proof-text .stars strong {
+    margin-left: 6px;
+    color: var(--ink);
+    font-size: 0.85rem;
+}
+
+.proof-text small {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   VISUEL : carte finance + éléments flottants
+   ============================================ */
+.finance-wrap {
+    position: relative;
+    max-width: 520px;
+    margin: 8px 0 52px auto;
+}
+
+.finance-card {
+    position: relative;
+    z-index: 1;
+    padding: clamp(14px, 2.4vh, 22px);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.52) !important;
+}
+
+.finance-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.finance-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.balance-value {
+    margin: 4px 0 8px;
+    font-size: clamp(1.7rem, 3.4vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.balance-growth {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--brand-tint);
+    color: var(--brand);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.balance-growth span {
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.balance-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 18px rgba(15, 157, 107, 0.35);
+}
+
+.finance-divider {
+    height: 1px;
+    margin: clamp(10px, 1.8vh, 16px) 0;
+    background: rgba(20, 32, 27, 0.1);
+}
+
+.chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart-title {
+    margin: 0 0 2px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.chart-sub {
+    color: var(--ink-soft);
+}
+
+.period-selector {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+/* ---------- Graphique ---------- */
+.bar-chart {
+    position: relative;
+    height: clamp(100px, 21vh, 190px);
+    margin-top: 16px;
+}
+
+.chart-lines {
+    position: absolute;
+    inset: 0 0 26px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.chart-lines span {
+    height: 1px;
+    background: rgba(20, 32, 27, 0.08);
+}
+
+.bars-wrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    height: 100%;
+}
+
+.bar-column {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+}
+
+.bar {
+    width: 100%;
+    max-width: 40px;
+    height: calc((100% - 26px) * 0.9 * var(--h));
+    border-radius: 10px 10px 6px 6px;
+    background: rgba(15, 157, 107, 0.22);
+    transform-origin: bottom;
+    transition: background-color 0.2s ease;
+    animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bar-column:nth-child(2) .bar { animation-delay: 0.05s; }
+.bar-column:nth-child(3) .bar { animation-delay: 0.1s; }
+.bar-column:nth-child(4) .bar { animation-delay: 0.15s; }
+.bar-column:nth-child(5) .bar { animation-delay: 0.2s; }
+.bar-column:nth-child(6) .bar { animation-delay: 0.25s; }
+
+.bar-column:hover .bar {
+    background: rgba(15, 157, 107, 0.45);
+}
+
+.bar-column.active .bar {
+    background: var(--brand);
+    box-shadow: 0 10px 22px rgba(15, 157, 107, 0.35);
+}
+
+.bar-label {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.bar-column.active .bar-label {
+    color: var(--ink);
+}
+
+.bar-value {
+    position: absolute;
+    bottom: calc(26px + (100% - 26px) * 0.9 * var(--h) + 8px);
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bar-column.active .bar-value,
+.bar-column:hover .bar-value {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes grow {
+    from { transform: scaleY(0); }
+    to   { transform: scaleY(1); }
+}
+
+/* ---------- Statistiques dans la carte ---------- */
+.finance-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.finance-stat small {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.finance-stat h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 1rem;
+}
+
+.stat-icon.income  { background: var(--brand-tint);  color: var(--brand); }
+.stat-icon.expense { background: var(--danger-tint); color: var(--danger); }
+
+/* ============================================
+   ÉLÉMENTS FLOTTANTS
+   ============================================ */
+
+/* ---------- Pièces ---------- */
+.coin {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 14px 18px rgba(120, 80, 0, 0.3));
+    animation: float 6s ease-in-out infinite;
+}
+
+.coin-1 {
+    z-index: 3;
+    top: -30px;
+    left: -46px;
+    width: 72px;
+    rotate: -14deg;
+}
+
+.coin-2 {
+    z-index: 0;
+    top: 46%;
+    right: -38px;
+    width: 74px;
+    rotate: 16deg;
+    animation-delay: -3s;
+}
+
+@keyframes float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -10px; }
+}
+
+/* ---------- Carte bancaire (derrière le verre) ---------- */
+.bank-card {
+    position: absolute;
+    z-index: 0;
+    top: -45px;
+    right: -46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 236px;
+    aspect-ratio: 1.586;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #14201b 0%, #0f6b4a 100%);
+    color: #fff;
+    rotate: 15deg;
+    box-shadow: 0 24px 50px rgba(20, 32, 27, 0.35);
+}
+
+.bank-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.bank-top i {
+    rotate: 90deg;
+    opacity: 0.8;
+}
+
+.bank-chip {
+    width: 36px;
+    height: 27px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #fff1a8, #e0a51b);
+}
+
+.bank-number {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+}
+
+.bank-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.bank-circles {
+    display: inline-flex;
+}
+
+.bank-circles i {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.bank-circles i + i {
+    margin-left: -9px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Notification ---------- */
+.toast-chip {
+    position: absolute;
+    z-index: 2;
+    right: -34px;
+    bottom: -54px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 280px;
+    padding: 10px 14px;
+    border-radius: 18px;
+}
+
+.toast-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: #fff;
+}
+
+.toast-chip strong {
+    display: block;
+    white-space: nowrap;
+    font-size: 0.88rem;
+    line-height: 1.2;
+}
+
+.toast-chip small {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+}
+
+.toast-amount {
+    margin-left: auto;
+    font-size: 0.95rem;
+    font-weight: 800;
+    white-space: nowrap;
+    color: var(--brand);
+}
+
+/* ---------- Objectif ---------- */
+.goal-chip {
+    position: absolute;
+    z-index: 2;
+    left: -40px;
+    bottom: -62px;
+    width: 200px;
+    padding: 11px 14px;
+    border-radius: 18px;
+}
+
+.goal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.goal-name i {
+    margin-right: 6px;
+    color: var(--brand);
+}
+
+.goal-percent {
+    color: var(--brand);
+}
+
+.goal-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(15, 157, 107, 0.18);
+    overflow: hidden;
+}
+
+.goal-fill {
+    width: 68%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--brand);
+    transform-origin: left;
+    animation: fill 1.2s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.goal-sub {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+}
+
+@keyframes fill {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* ============================================
+   CHIFFRES CLÉS
+   ============================================ */
+.hero-stats {
+    margin-top: clamp(12px, 2.4vh, 28px);
+}
+
+.stat-tile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    padding: 12px 18px;
+    border-radius: 18px;
+}
+
+.tile-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--brand-tint);
+    color: var(--brand);
+    font-size: 1.15rem;
+}
+
+.stat-tile strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.stat-tile span {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+}
+
+/* ============================================
+   ACCESSIBILITÉ
+   ============================================ */
+.hero-section a:focus-visible {
+    outline: 3px solid rgba(15, 157, 107, 0.5);
+    outline-offset: 3px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (min-width: 992px) and (max-height: 720px) {
+    .hero-stats { display: none; }
+}
+
+@media (max-width: 1199.98px) {
+    .goal-chip  { left: -16px; }
+    .toast-chip { right: -16px; }
+    .bank-card  { right: -22px; }
+}
+
+@media (max-width: 991.98px) {
+    .hero-section {
+        display: block;
+        min-height: 0;
+        padding: 108px 0 48px;
+    }
+
+    .finance-wrap {
+        margin: 0 auto;
+    }
+
+    /* Les éléments flottants deviennent des cartes empilées sous la carte */
+    .toast-chip,
+    .goal-chip {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        margin-top: 14px;
+    }
+
+    .bank-card,
+    .coin-2 {
+        display: none;
+    }
+
+    .coin-1 {
+        top: -40px;
+        left: -8px;
+        width: 54px;
+    }
+
+    .hero-stats { margin-top: 44px; }
+}
+
+@media (max-width: 575.98px) {
+    .hero-section { padding: 96px 0 40px; }
+
+    .hero-lead { font-size: 1.05rem; }
+
+    .hero-actions .btn { width: 100%; text-align: center; }
+
+    .social-proof { padding-right: 16px; }
+
+    .finance-card { padding: 20px; border-radius: 22px; }
+
+    .bar-chart { height: 190px; }
+
+    .bars-wrapper { gap: 6px; }
+
+    .finance-stat    { padding: 12px; gap: 10px; }
+    .stat-icon       { width: 36px; height: 36px; }
+    .finance-stat h4 { font-size: 1rem; }
+}
+
+/* Navigateurs sans backdrop-filter : fond plus opaque pour garder la lisibilité */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .hero-section .glass { background: rgba(255, 255, 255, 0.88); }
+}
+
+/* ============================================
+   RÉDUCTION DES ANIMATIONS
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .bar, .goal-fill, .coin, .orb { animation: none; }
+    .hero-section *         { transition: none !important; }
+}
