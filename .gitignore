@@ -1,0 +1,22 @@
+# Dépendances
+/vendor/
+/node_modules/
+
+# Fichiers sensibles
+.env
+.env.*
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.bak
+
+# Sauvegardes
+*.zip
+*.rar
+
+# Configuration locale
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
